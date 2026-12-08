@@ -33,7 +33,6 @@ Python, pandas, scikit-learn, IBM AI Fairness 360 (`aif360`), SHAP (`shap`), mat
 
 ## Results
 
-![Fairness Comparison](outputs/fairness_comparison.png)
 
 | Stage | Accuracy | Balanced Acc | ROC-AUC | Demographic Parity Diff (SPD) | Disparate Impact (DI) | Equal Opportunity Diff (TPR) | FPR Diff | Average Odds Diff (EqOdds) |
 |---|---|---|---|---|---|---|---|---|
@@ -49,15 +48,11 @@ Python, pandas, scikit-learn, IBM AI Fairness 360 (`aif360`), SHAP (`shap`), mat
 
 ## Explaining individual decisions (SHAP)
 
-![Global SHAP Summary](outputs/shap_summary.png)
 
 Globally, checking account status, credit history, loan duration, installment rate, and loan amount drive most of the model's log-odds score.
 
-![Denied Applicant Explanation](outputs/shap_individual_denied.png)
 
 - **Denied applicant (Test #178, under 25, Reweighed P = 34.0%)**: the main reasons for denial are a long 45-month loan term (`-0.875`), having an active checking account with balance `< 0 DM` (`-0.627` / `-0.31`), and not having a longer established critical-cleared credit history (`-0.501`). In the baseline model, being under 25 hurt this applicant (`-0.142` SHAP); after Reweighing, age no longer penalizes them (`+0.319`).
-
-![Approved Applicant Explanation](outputs/shap_individual_approved.png)
 
 - **Approved applicant (Test #14, age >= 25, Reweighed P = 99.6%)**: pushed strongly toward approval by having no overdraft checking account (`+0.832`), 4–7 years of steady employment (`+0.697`), short 12-month loan duration (`+0.36`), and savings >= 1,000 DM (`+0.33`).
 
