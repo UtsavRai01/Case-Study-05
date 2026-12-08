@@ -1,6 +1,6 @@
 # Bias Audit of a Loan / Hiring Classifier
 
-**Utkarsh Singh** (202501100400347) — MLE Case Study 5 (AI201B)
+**Utsav Rai** (202501100400350) — MLE Case Study 5 (AI201B)
 
 Audits a Logistic Regression loan approval classifier for age-based demographic bias using IBM AI Fairness 360 (AIF360), reduces disparity with Reweighing and Equalized Odds post-processing, and explains individual predictions to stakeholders with SHAP.
 
